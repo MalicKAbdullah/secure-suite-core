@@ -35,6 +35,20 @@ class _MemoryCache implements ReleaseCacheStore {
   Future<void> write(ReleaseCache cache) async => value = cache;
 }
 
+class _BrokenStorage implements ReleaseCacheStore {
+  _BrokenStorage({this.failRead = false});
+  final bool failRead;
+
+  @override
+  Future<ReleaseCache> read() async => failRead
+      ? throw const FileSystemException('Permission denied')
+      : const ReleaseCache();
+
+  @override
+  Future<void> write(ReleaseCache cache) async =>
+      throw const FileSystemException('No space left on device');
+}
+
 String _release({required String tag, List<String> assets = const []}) =>
     jsonEncode({
       'tag_name': tag,
@@ -296,6 +310,37 @@ void main() {
         expect(r, isA<UpdateAvailable>());
         expect(cache.value.limitedUntil, isNull);
       });
+    });
+
+    test('storage that cannot be read is a failure with its reason', () async {
+      final c = answering(_release(tag: 'v1.4.0', assets: _apks));
+      final r = await GithubUpdateService(
+        owner: 'o',
+        repo: 'r',
+        client: c,
+        currentVersion: () async => '1.3.0',
+        cache: _BrokenStorage(failRead: true),
+        now: () => now,
+        abi: Abi.androidArm64,
+      ).check();
+      expect(r, isA<UpdateCheckFailed>());
+      expect(updateCheckMessage(r), contains('Permission denied'));
+      expect(c.requests, isEmpty);
+    });
+
+    test('storage that cannot be written is a failure with its reason',
+        () async {
+      final r = await GithubUpdateService(
+        owner: 'o',
+        repo: 'r',
+        client: answering(_release(tag: 'v1.4.0', assets: _apks)),
+        currentVersion: () async => '1.3.0',
+        cache: _BrokenStorage(),
+        now: () => now,
+        abi: Abi.androidArm64,
+      ).check();
+      expect(r, isA<UpdateCheckFailed>());
+      expect(updateCheckMessage(r), contains('No space left on device'));
     });
 
     test('no connection says so', () async {
