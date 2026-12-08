@@ -113,15 +113,11 @@ final class FileReleaseCacheStore implements ReleaseCacheStore {
   Future<ReleaseCache> read() async {
     final file = await _file();
     if (!await file.exists()) return const ReleaseCache();
-    try {
-      return ReleaseCache.fromJson(
-        jsonDecode(await file.readAsString()) as Map<String, Object?>,
-      );
-    } on FormatException {
-      // A file cut short by the app being killed mid-write holds nothing
-      // worth keeping; the next answer from GitHub replaces it.
-      return const ReleaseCache();
-    }
+    // [write] replaces the file in one rename, so it always holds a whole
+    // cache.
+    return ReleaseCache.fromJson(
+      jsonDecode(await file.readAsString()) as Map<String, Object?>,
+    );
   }
 
   @override
@@ -168,6 +164,20 @@ final class GithubUpdateService implements IUpdateService {
 
   @override
   Future<UpdateCheck> check() async {
+    // The cache lives on the phone's storage, which can refuse a read or a
+    // write (full, unmounted); that is a failed check with its reason, like
+    // a network error.
+    try {
+      return await _check();
+    } on FileSystemException catch (e) {
+      return UpdateCheckFailed(
+        "Couldn't use this phone's storage for the update check "
+        '(${e.message}).',
+      );
+    }
+  }
+
+  Future<UpdateCheck> _check() async {
     final cache = await _cache.read();
     final limitedUntil = cache.limitedUntil;
     if (limitedUntil != null && _now().isBefore(limitedUntil)) {
