@@ -24,14 +24,14 @@ ACCENTS = {
     'ledgerly': ('Ledgerly', '4A4FE0', '9298FF'),
     'dosewise': ('DoseWise', '08805F', '3EDDA6'),
     'warden': ('Warden', '457A0C', 'A6E33C'),
-    'tessera': ('Tessera', '4F7300', 'D4FF3A'),
+    'tessera': ('Tessera', '8F5600', 'FFA726'),
 }
 
 # Launcher tile and glyph colors where they differ from the default (light
-# accent tile, white glyph). Tessera's lime is too pale to carry a white glyph,
-# so its tile is the dark-mode lime with an ink glyph.
+# accent tile, white glyph). Tessera's amber is too pale to carry a white
+# glyph, so its tile is the dark-mode amber with an ink glyph.
 TILES = {
-    'tessera': ('D4FF3A', '0E1116'),
+    'tessera': ('FFA726', '1C1A17'),
 }
 
 
@@ -182,13 +182,13 @@ def glyphs():
         ('stroke', line(10.25, 13, 13.75, 13), 'ink'),
         ('fill', circle(12, 16.75, 1.75), 'dot'),
     ]
-    # Tessera: a 2x2 mosaic with one tile not yet laid; the family dot is the
-    # next widget placed.
+    # Tessera: a widget tile that opens at the corner for an instrument needle,
+    # at the same corner where the Offlyne O opens; the family dot is its pivot.
     g['tessera'] = [
-        ('stroke', rrect(4, 4, 6, 6, 1.5), 'ink'),
-        ('stroke', rrect(14, 4, 6, 6, 1.5), 'ink'),
-        ('stroke', rrect(4, 14, 6, 6, 1.5), 'ink'),
-        ('fill', circle(17, 17, DOT), 'dot'),
+        ('stroke', 'M13.2 4 L8.6 4 A4.6 4.6 0 0 0 4 8.6 L4 15.4 A4.6 4.6 0 0 0 8.6 20 '
+                   'L15.4 20 A4.6 4.6 0 0 0 20 15.4 L20 10.8', 'ink'),
+        ('stroke', line(12, 12, 18.6, 5.4), 'ink'),
+        ('fill', circle(12, 12, DOT), 'dot'),
     ]
     return g
 

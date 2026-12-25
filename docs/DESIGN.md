@@ -64,13 +64,13 @@ and so does the background-dark text on the dark accent.
 | Ledgerly | Indigo | `#4A4FE0` | `#9298FF` |
 | DoseWise | Jade | `#08805F` | `#3EDDA6` |
 | Warden | Lime | `#457A0C` | `#A6E33C` |
-| Tessera | Electric lime | `#4F7300` | `#D4FF3A` |
+| Tessera | Amber | `#8F5600` | `#FFA726` |
 
-Tessera's identity is electric lime, which is too pale for text or for a fill
-under white text on a light surface (white on `#D4FF3A` is 1.2:1). Its light
-accent is therefore the deep lime ink `#4F7300` (5.5:1 under white text, 5.2:1
-on the light background), and the electric lime is its dark accent (16.9:1 on
-the dark background, under dark text).
+Tessera's identity is bright amber, which is too pale for text or for a fill
+under white text on a light surface. Its light accent is therefore the deep
+amber ink `#8F5600` (6.0:1 under white text, 5.6:1 on the light background),
+and the bright amber is its dark accent (10.1:1 on the dark background, under
+dark text).
 
 `AppTheme.build(brightness, accent: AppAccents.budgetly)` builds a theme.
 `AppTheme.seeded(brightness, seed)` builds one from any colour.
@@ -250,7 +250,7 @@ flutter_native_splash:
 ```
 
 The tile colour is the app's launcher tile colour (`SuiteApp.tile`: the light
-accent, or `#D4FF3A` for Tessera) in both modes, which keeps the icon
+accent, or `#FFA726` for Tessera) in both modes, which keeps the icon
 identical to the launcher icon.
 
 ## Notifications

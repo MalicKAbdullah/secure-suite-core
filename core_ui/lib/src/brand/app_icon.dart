@@ -11,8 +11,8 @@ enum SuiteApp {
   ledgerly('Ledgerly', Color(0xFF4A4FE0), Color(0xFF9298FF), ledgerlyGlyph),
   dosewise('DoseWise', Color(0xFF08805F), Color(0xFF3EDDA6), dosewiseGlyph),
   warden('Warden', Color(0xFF457A0C), Color(0xFFA6E33C), wardenGlyph),
-  tessera('Tessera', Color(0xFF4F7300), Color(0xFFD4FF3A), tesseraGlyph,
-      tile: Color(0xFFD4FF3A), tileInk: Color(0xFF0E1116));
+  tessera('Tessera', Color(0xFF8F5600), Color(0xFFFFA726), tesseraGlyph,
+      tile: Color(0xFFFFA726), tileInk: Color(0xFF1C1A17));
 
   const SuiteApp(
     this.displayName,
@@ -29,7 +29,7 @@ enum SuiteApp {
   final Color accentLight;
 
   /// The launcher icon's fill: the light accent, except where the app's
-  /// signature colour is too pale to carry a white glyph (Tessera's lime).
+  /// signature colour is too pale to carry a white glyph (Tessera's amber).
   final Color tile;
 
   /// The launcher glyph's colour on [tile].

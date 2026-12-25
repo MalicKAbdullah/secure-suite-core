@@ -100,13 +100,8 @@ const List<BrandShape> wardenGlyph = [
 
 const List<BrandShape> tesseraGlyph = [
   BrandShape(
-      'M5.5 4 L8.5 4 A1.5 1.5 0 0 1 10 5.5 L10 8.5 A1.5 1.5 0 0 1 8.5 10 L5.5 10 A1.5 1.5 0 0 1 4 8.5 L4 5.5 A1.5 1.5 0 0 1 5.5 4 Z',
+      'M13.2 4 L8.6 4 A4.6 4.6 0 0 0 4 8.6 L4 15.4 A4.6 4.6 0 0 0 8.6 20 L15.4 20 A4.6 4.6 0 0 0 20 15.4 L20 10.8',
       stroke: true),
-  BrandShape(
-      'M15.5 4 L18.5 4 A1.5 1.5 0 0 1 20 5.5 L20 8.5 A1.5 1.5 0 0 1 18.5 10 L15.5 10 A1.5 1.5 0 0 1 14 8.5 L14 5.5 A1.5 1.5 0 0 1 15.5 4 Z',
-      stroke: true),
-  BrandShape(
-      'M5.5 14 L8.5 14 A1.5 1.5 0 0 1 10 15.5 L10 18.5 A1.5 1.5 0 0 1 8.5 20 L5.5 20 A1.5 1.5 0 0 1 4 18.5 L4 15.5 A1.5 1.5 0 0 1 5.5 14 Z',
-      stroke: true),
-  BrandShape('M15 17 A2 2 0 1 1 19 17 A2 2 0 1 1 15 17 Z', dot: true),
+  BrandShape('M12 12 L18.6 5.4', stroke: true),
+  BrandShape('M10 12 A2 2 0 1 1 14 12 A2 2 0 1 1 10 12 Z', dot: true),
 ];

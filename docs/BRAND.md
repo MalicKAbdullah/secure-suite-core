@@ -77,7 +77,7 @@ notifications.
 One accent per app, shared neutrals and semantic colors for the rest
 (`docs/DESIGN.md`). The light value fills the launcher tile; the dark value is
 the accent on dark surfaces. Tessera is the one exception: its tile is its
-electric lime (the dark value) under an ink glyph, because the lime is the
+bright amber (the dark value) under an ink glyph, because the amber is the
 app's signature and is too pale to carry white.
 
 | App | Accent | Light | Dark |
@@ -89,10 +89,7 @@ app's signature and is too pale to carry white.
 | Ledgerly | Indigo | `#4A4FE0` | `#9298FF` |
 | DoseWise | Jade | `#08805F` | `#3EDDA6` |
 | Warden | Lime | `#457A0C` | `#A6E33C` |
-| Tessera | Electric lime | `#4F7300` | `#D4FF3A` |
-
-Warden and Tessera share the lime hue; Warden is no longer supported, so no
-two supported apps collide.
+| Tessera | Amber | `#8F5600` | `#FFA726` |
 
 Neutrals for brand surfaces: ink `#0E1116`, paper `#F6F7F9`, night `#0A0C10`.
 
@@ -113,9 +110,9 @@ Every icon is built the same way; only the glyph and the tile color change.
   (Vaultly 1.5, Warden 1.75, where the dot sits inside a tighter form). It is
   the meaningful point of the glyph: the budget headroom, the key's bow, the
   keyhole, the rising star, the invoice total, the tablet, what passes the
-  filter, the next widget placed.
-- **Color:** white glyph on the light-accent tile; Tessera's ink `#0E1116`
-  glyph on its lime `#D4FF3A` tile (16.4:1). Themed (Android 13+): the
+  filter, the needle's pivot.
+- **Color:** white glyph on the light-accent tile; Tessera's ink `#1C1A17`
+  glyph on its amber `#FFA726` tile (8.9:1). Themed (Android 13+): the
   monochrome layer is the same glyph, and the system tints it.
 
 | App | Glyph |
@@ -127,7 +124,7 @@ Every icon is built the same way; only the glyph and the tile color change.
 | Ledgerly | An invoice page with line items; the dot is the total |
 | DoseWise | A capsule split at its waist; the dot is a tablet |
 | Warden | A shield with two narrowing filter bars; the dot is what gets through |
-| Tessera | A 2×2 mosaic with one tile not yet laid; the dot is the next widget placed |
+| Tessera | A widget tile that opens at the corner for an instrument needle; the dot is its pivot |
 
 In-app variants (`SuiteAppIcon` `style`): `color` (launcher), `ink` (ink
 tile, white glyph, dot in the app's dark accent, for "more from Offlyne"

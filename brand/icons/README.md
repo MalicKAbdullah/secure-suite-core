@@ -2,7 +2,7 @@
 
 One construction for all eight apps (see `docs/BRAND.md`): flat tile, 2-unit
 stroke glyph on the shared 24-unit grid, one family dot per glyph. The glyph is
-white on the light-accent tile, except Tessera's: ink on electric lime.
+white on the light-accent tile, except Tessera's: ink on amber.
 
 ## Folder → app
 
@@ -15,7 +15,7 @@ white on the light-accent tile, except Tessera's: ink on electric lime.
 | `ledgerly/` | `ledgerly` | `#4A4FE0` |
 | `dosewise/` | `dose_wise` | `#08805F` |
 | `warden/`   | `warden`   | `#457A0C` |
-| `tessera/`  | `tessera`  | `#D4FF3A` |
+| `tessera/`  | `tessera`  | `#FFA726` |
 
 ## What each folder holds
 
