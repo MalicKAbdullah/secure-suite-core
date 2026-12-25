@@ -37,6 +37,7 @@ This repository holds the five shared packages the Secure Suite apps are built o
 | **`core_security`** | App-lifecycle security (lock/blur on background) and root/jailbreak detection. |
 | **`core_theme`** | Design system — bundled Inter typography, color tokens, spacing, and Material 3 light/dark themes with per-app accents. |
 | **`core_ui`** | Shared widgets — buttons, cards, text fields, empty states, loading overlay. |
+| **[`core_star`](core_star/README.md)** | The quiet request for a GitHub star: a card shown at most twice and a Settings row. |
 
 ## 🔒 Security model
 
