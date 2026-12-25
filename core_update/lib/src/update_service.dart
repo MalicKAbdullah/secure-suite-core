@@ -367,15 +367,29 @@ final class GithubUpdateService implements IUpdateService {
         _ => null,
       };
 
-  /// The APK for this phone's processor ([abi]), else the universal one
-  /// that runs everywhere. A release's `-store` APK is the build without
-  /// this updater, never the one to update to.
+  /// The end of the APK name an update downloads on [abi], where a release
+  /// has one: a byte-identical copy of the processor's APK, so GitHub's
+  /// per-file download counts tell updates from new installs. The name leaves
+  /// out [abiName], which keeps it from anything that picks a download by
+  /// that.
+  static String? updateApkSuffix(Abi abi) => switch (abi) {
+        Abi.androidArm64 => '-update-arm64.apk',
+        Abi.androidArm => '-update-arm32.apk',
+        _ => null,
+      };
+
+  /// The APK to update this phone's processor ([abi]) with: its update copy,
+  /// else its APK, else the universal one that runs everywhere. A release's
+  /// `-store` APK is the build without this updater, never the one to update
+  /// to.
   static String? pickApkUrl(List<dynamic> assets, Abi abi) {
+    final update = updateApkSuffix(abi);
     final name0 = abiName(abi);
     // A whole part of the name, so x86 never matches an x86_64 APK.
     final mine = name0 == null
         ? null
         : RegExp('(^|[-.])${RegExp.escape(name0)}([-.]|\$)');
+    String? own;
     String? universal;
     for (final a in assets) {
       if (a is! Map<String, dynamic>) continue;
@@ -384,10 +398,11 @@ final class GithubUpdateService implements IUpdateService {
       if (url == null || !name.endsWith('.apk') || name.contains('-store')) {
         continue;
       }
-      if (mine != null && mine.hasMatch(name)) return url;
+      if (update != null && name.endsWith(update)) return url;
+      if (mine != null && mine.hasMatch(name)) own ??= url;
       if (name.contains('universal')) universal ??= url;
     }
-    return universal;
+    return own ?? universal;
   }
 }
 

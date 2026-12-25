@@ -158,6 +158,57 @@ void main() {
     });
   });
 
+  group('update copies', () {
+    const copies = [
+      'app-v1.4.0-update-arm64.apk',
+      'app-v1.4.0-update-arm32.apk',
+    ];
+    const release = [..._apks, 'app-v1.4.0-universal.apk', ...copies];
+
+    String? pick(List<String> names, Abi abi) => GithubUpdateService.pickApkUrl(
+          [
+            for (final n in names) {'name': n, 'browser_download_url': n},
+          ],
+          abi,
+        );
+
+    test('each arm processor takes its own copy, in any asset order', () {
+      for (final order in [release, release.reversed.toList()]) {
+        expect(pick(order, Abi.androidArm64), 'app-v1.4.0-update-arm64.apk');
+        expect(pick(order, Abi.androidArm), 'app-v1.4.0-update-arm32.apk');
+        expect(pick(order, Abi.androidX64), 'app-v1.4.0-x86_64.apk');
+        expect(pick(order, Abi.androidIA32), 'app-v1.4.0-universal.apk');
+      }
+    });
+
+    test('a copy is never taken for another processor', () {
+      expect(pick(copies, Abi.androidX64), isNull);
+      expect(pick(copies, Abi.androidIA32), isNull);
+      expect(pick([copies[0]], Abi.androidArm), isNull);
+      expect(pick([copies[1]], Abi.androidArm64), isNull);
+    });
+
+    test('a release without copies gives the processor APK', () {
+      expect(pick(_apks, Abi.androidArm64), 'app-v1.4.0-arm64-v8a.apk');
+      expect(pick(_apks, Abi.androidArm), 'app-v1.4.0-armeabi-v7a.apk');
+    });
+
+    test('no copy name holds an ABI name, so matching by ABI skips it', () {
+      final abiNames = Abi.values.map(GithubUpdateService.abiName).nonNulls;
+      expect(abiNames, containsAll(['arm64-v8a', 'armeabi-v7a']));
+      for (final copy in copies) {
+        for (final abi in abiNames) {
+          expect(copy, isNot(contains(abi)));
+        }
+      }
+      for (final abi in Abi.values) {
+        final suffix = GithubUpdateService.updateApkSuffix(abi);
+        if (suffix == null) continue;
+        expect(copies.where((c) => c.endsWith(suffix)), hasLength(1));
+      }
+    });
+  });
+
   group('check', () {
     test('a newer release with an APK is an update', () async {
       final r =
