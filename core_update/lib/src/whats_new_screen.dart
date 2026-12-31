@@ -116,7 +116,8 @@ class _Item extends StatelessWidget {
         vertical: AppSpacing.smd,
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        // RowGroup centres a row narrower than the group.
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (title != null) ...[
             Text(

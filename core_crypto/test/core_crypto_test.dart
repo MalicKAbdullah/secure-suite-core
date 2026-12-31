@@ -135,37 +135,26 @@ void main() {
 
   group('KeyDerivationService', () {
     test(
-      'is deterministic for the same password and salt',
+      'depends on the password and the salt, and on nothing else',
       () async {
-        final salt = Uint8List.fromList(List.filled(32, 9));
+        Future<Uint8List> derive(String password, int saltByte) =>
+            kdf.deriveKey(
+              masterPassword: password,
+              salt: Uint8List.fromList(List.filled(32, saltByte)),
+            );
 
-        final k1 = await kdf.deriveKey(
-          masterPassword: 'pässwörd 🔑',
-          salt: salt,
-        );
-        final k2 = await kdf.deriveKey(
-          masterPassword: 'pässwörd 🔑',
-          salt: salt,
-        );
+        // Full-strength derivations are slow, so they run side by side.
+        final [key, again, otherPassword, otherSalt] = await Future.wait([
+          derive('pässwörd 🔑', 1),
+          derive('pässwörd 🔑', 1),
+          derive('pässwörd 🔒', 1),
+          derive('pässwörd 🔑', 2),
+        ]);
 
-        expect(k1, equals(k2));
-        expect(k1.length, 32);
-      },
-      timeout: const Timeout(Duration(minutes: 2)),
-    );
-
-    test(
-      'differs across passwords and across salts',
-      () async {
-        final saltA = Uint8List.fromList(List.filled(32, 1));
-        final saltB = Uint8List.fromList(List.filled(32, 2));
-
-        final k1 = await kdf.deriveKey(masterPassword: 'one', salt: saltA);
-        final k2 = await kdf.deriveKey(masterPassword: 'two', salt: saltA);
-        final k3 = await kdf.deriveKey(masterPassword: 'one', salt: saltB);
-
-        expect(k1, isNot(equals(k2)));
-        expect(k1, isNot(equals(k3)));
+        expect(key.length, 32);
+        expect(again, equals(key));
+        expect(otherPassword, isNot(equals(key)));
+        expect(otherSalt, isNot(equals(key)));
       },
       timeout: const Timeout(Duration(minutes: 2)),
     );
