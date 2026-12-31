@@ -56,41 +56,49 @@ void main() {
       expect(await wrapper.unwrap(wrapped: wrapped, passphrase: other), isNull);
     });
 
-    test('re-wrapping under a new password keeps the recovery wrap working',
-        () async {
-      final recovery = RecoveryKey.normalize(RecoveryKey.generate())!;
-      final recoveryWrap =
-          await wrapper.wrap(secret: secret, passphrase: recovery);
-      final oldPasswordWrap =
-          await wrapper.wrap(secret: secret, passphrase: 'old password');
-
-      // Password change: unwrap with the old password, wrap under the new.
-      final unwrapped = await wrapper.unwrap(
-        wrapped: oldPasswordWrap,
-        passphrase: 'old password',
-      );
-      final newPasswordWrap =
-          await wrapper.wrap(secret: unwrapped!, passphrase: 'new password');
-
-      expect(
-        await wrapper.unwrap(
-          wrapped: newPasswordWrap,
-          passphrase: 'new password',
-        ),
-        secret,
-      );
-      expect(
-        await wrapper.unwrap(
-          wrapped: newPasswordWrap,
+    test(
+      're-wrapping under a new password keeps the recovery wrap working',
+      () async {
+        final recovery = RecoveryKey.normalize(RecoveryKey.generate())!;
+        final recoveryWrap = await wrapper.wrap(
+          secret: secret,
+          passphrase: recovery,
+        );
+        final oldPasswordWrap = await wrapper.wrap(
+          secret: secret,
           passphrase: 'old password',
-        ),
-        isNull,
-      );
-      expect(
-        await wrapper.unwrap(wrapped: recoveryWrap, passphrase: recovery),
-        secret,
-      );
-    });
+        );
+
+        // Password change: unwrap with the old password, wrap under the new.
+        final unwrapped = await wrapper.unwrap(
+          wrapped: oldPasswordWrap,
+          passphrase: 'old password',
+        );
+        final newPasswordWrap = await wrapper.wrap(
+          secret: unwrapped!,
+          passphrase: 'new password',
+        );
+
+        expect(
+          await wrapper.unwrap(
+            wrapped: newPasswordWrap,
+            passphrase: 'new password',
+          ),
+          secret,
+        );
+        expect(
+          await wrapper.unwrap(
+            wrapped: newPasswordWrap,
+            passphrase: 'old password',
+          ),
+          isNull,
+        );
+        expect(
+          await wrapper.unwrap(wrapped: recoveryWrap, passphrase: recovery),
+          secret,
+        );
+      },
+    );
 
     test('regenerating the recovery key invalidates the old one', () async {
       final first = RecoveryKey.normalize(RecoveryKey.generate())!;
