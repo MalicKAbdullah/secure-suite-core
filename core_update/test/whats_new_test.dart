@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:core_theme/core_theme.dart';
+import 'package:core_ui/core_ui.dart';
 import 'package:core_update/core_update.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -214,5 +215,16 @@ void main() {
     expect(find.text('Version 1.17.0'), findsOneWidget);
     expect(find.text('Version 1.16.3'), findsOneWidget);
     expect(find.text('Update now'), findsNothing);
+    // Short and long lines start at the same place.
+    final starts = {
+      for (final item in find
+          .descendant(
+            of: find.byType(RowGroup),
+            matching: find.byType(Text),
+          )
+          .evaluate())
+        tester.getTopLeft(find.byWidget(item.widget)).dx,
+    };
+    expect(starts, hasLength(1));
   });
 }
