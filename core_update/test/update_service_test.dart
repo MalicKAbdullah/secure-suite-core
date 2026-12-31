@@ -54,6 +54,7 @@ String _release({required String tag, List<String> assets = const []}) =>
       'tag_name': tag,
       'body': "What's new:\n- Faster startup",
       'html_url': 'https://github.com/o/r/releases/$tag',
+      'published_at': '2027-01-02T09:00:00Z',
       'assets': [
         for (final a in assets)
           {'name': a, 'browser_download_url': 'https://dl/$a'},
@@ -217,6 +218,7 @@ void main() {
       expect(info.version, '1.4.0');
       expect(info.downloadUrl, 'https://dl/app-v1.4.0-arm64-v8a.apk');
       expect(info.notes, contains('Faster startup'));
+      expect(info.publishedAt, DateTime.utc(2027, 1, 2, 9).toLocal());
       expect(info.releaseUrl, 'https://github.com/o/r/releases/v1.4.0');
     });
 

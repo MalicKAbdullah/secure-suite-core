@@ -5,7 +5,7 @@ description: >-
   dismissable card. "Update now" downloads the APK and hands it to Android's
   package installer (needs REQUEST_INSTALL_PACKAGES). The only network calls
   are the release check and the APK download; nothing is uploaded.
-version: 0.2.0
+version: 0.3.0
 publish_to: none
 
 environment:
