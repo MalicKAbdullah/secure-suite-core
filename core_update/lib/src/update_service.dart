@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:ffi' show Abi;
 import 'dart:io';
 
+import 'package:core_update/src/whats_new.dart';
 import 'package:http/http.dart' as http;
 import 'package:open_filex/open_filex.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -16,6 +17,7 @@ class UpdateInfo {
     required this.notes,
     required this.downloadUrl,
     required this.releaseUrl,
+    this.publishedAt,
   });
 
   /// Clean version, e.g. `1.4.0` (no leading `v`).
@@ -24,11 +26,17 @@ class UpdateInfo {
   /// Release notes (GitHub release body); may be empty.
   final String notes;
 
+  /// The changes a user would notice, from [notes].
+  Map<NewsKind?, List<NewsItem>> get whatsNew => WhatsNew.ofRelease(notes);
+
   /// The APK built for this phone's processor.
   final String downloadUrl;
 
   /// The release's web page.
   final String releaseUrl;
+
+  /// When the release came out.
+  final DateTime? publishedAt;
 }
 
 /// What an update check found. A check that could not reach a verdict says
@@ -288,12 +296,16 @@ final class GithubUpdateService implements IUpdateService {
     }
     final body0 = json['body'];
     final page = json['html_url'];
+    final published = json['published_at'];
     return UpdateAvailable(
       UpdateInfo(
         version: version,
         notes: body0 is String ? body0.trim() : '',
         downloadUrl: apk,
         releaseUrl: page is String ? page : '',
+        publishedAt: published is String
+            ? DateTime.tryParse(published)?.toLocal()
+            : null,
       ),
     );
   }
